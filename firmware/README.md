@@ -18,3 +18,4 @@ Things to remember:
 - if upload fails, hold BOOT, tap RST, let go of BOOT and try again
 
 hello_counter/ - just prints a counter every second, used it to check the setup works
+adc_test/ - prints analogRead and analogReadMilliVolts from GPIO1, tested on GND (0) and 3V3 (4095 / 3134 mV, that's the ADC ceiling)
