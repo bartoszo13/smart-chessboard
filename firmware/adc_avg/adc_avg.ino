@@ -1,4 +1,4 @@
-// Averages N ADC readings on GPIO1 and prints one CSV line per measurement.
+// Averages N ADC readings on GPIO1 and prints a single CSV line per measurement.
 
 const int ADC_PIN = 1;
 const int N = 50;

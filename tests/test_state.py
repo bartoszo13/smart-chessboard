@@ -13,8 +13,8 @@ def test_after_e2e4():
     board = chess.Board()
     board.push_uci("e2e4")
     obs = observe(board)
-    assert obs[chess.E2] == 0   # pole startowe puste
-    assert obs[chess.E4] == 1   # biały pionek na e4
+    assert obs[chess.E2] == 0   # Starting square is empty.
+    assert obs[chess.E4] == 1   # White pawn on E4.
 
 
 def test_black_piece_is_2():

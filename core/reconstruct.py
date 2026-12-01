@@ -41,7 +41,7 @@ def choose_move(scores, max_distance = 1):
     return None
 
 # Largest distance from the current position still treated as "no change".
-# A real move changes at least 2 cells, so this must stay below 2.
+# A real move changes at least 2 cells (so this must stay below 2).
 NO_CHANGE_MAX = 1
 
 def detect_move(board, observed, max_distance=1):

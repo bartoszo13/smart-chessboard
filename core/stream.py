@@ -4,7 +4,7 @@ from core.reconstruct import detect_move, Status
 class Debouncer:
     def __init__(self, n=3):
         if n < 1:
-            raise ValueError("err: n must be at leat 1")
+            raise ValueError("err: n must be at least 1")
         
         self.n = n
         self.stack = deque(maxlen=n)

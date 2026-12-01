@@ -81,7 +81,7 @@ def test_detect_move_after_e2e4():
 
 
 def test_detect_move_unknown_when_two_cells_wrong():
-    # Two wrong cells: too far from any legal move, and several moves tie.
+    # Case with two wrong cells (no legal move close enough and multiple moves tie).
     board = chess.Board()
     obs = list(observe(board))
     obs[chess.A3] = 1
@@ -91,8 +91,7 @@ def test_detect_move_unknown_when_two_cells_wrong():
 
 
 def test_detect_move_lifted_piece_looks_like_no_change():
-    # Snapshot cannot tell a lifted piece from a one-cell sensor error.
-    # Telling them apart needs readings over time (next stage).
+    # Single snapshot cannot tell if a piece was lifted or it's a one-cell sensor error (need time-series data later).
     board = chess.Board()
     obs = list(observe(board))
     obs[chess.E2] = 0
@@ -121,7 +120,7 @@ def test_detect_move_plain_move_works_with_higher_max_distance():
 
 
 def test_detect_move_unknown_when_game_is_over():
-    # Fool's mate: White is checkmated and has no legal moves.
+    # White is checkmated and has no legal moves (fool's mate).
     board = chess.Board("rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3")
     obs = list(observe(board))
     obs[chess.A3] = 1
