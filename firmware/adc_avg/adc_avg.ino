@@ -20,7 +20,7 @@ void loop() {
 
     sumRaw += raw;
     sumMv += mv;
-    sumMvSq += mv * mv
+    sumMvSq += mv * mv;
 
     delay(1);
   }

@@ -19,3 +19,4 @@ Things to remember:
 
 hello_counter/ - just prints a counter every second, used it to check the setup works
 adc_test/ - prints analogRead and analogReadMilliVolts from GPIO1, tested on GND (0) and 3V3 (4095 / 3134 mV, that's the ADC ceiling)
+adc_avg/ - averages 50 readings on GPIO1, prints CSV (t_ms,pin,n,raw_mean,mv_mean,mv_std)
