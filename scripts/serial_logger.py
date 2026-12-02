@@ -1,5 +1,8 @@
-import serial, argparse, os, time
-from datetime import date, datetime
+import argparse
+import os
+import time
+import serial
+from datetime import datetime
 
 def is_data_line(line):
     parts = line.split(",")
@@ -31,6 +34,9 @@ def main():
     saved = 0
     skipped = 0
     with serial.Serial(args.port, 115200, timeout=1) as port:
+        port.reset_input_buffer()
+        port.readline()  # First line might be cut off.
+
         with open(file_path, "w", encoding="utf-8") as f:
             f.write(f"# label={args.label}\n")
             f.write(f"# date={timestamp}\n")
