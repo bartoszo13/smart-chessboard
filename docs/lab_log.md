@@ -82,3 +82,20 @@ Sprzęt i środowisko (stan na 01.12.2026):
 
 **Wnioski:**
 - dalej: porównać wbudowany ADC z ADS1115 w takich samych warunkach dla obu
+
+--- 
+## 02.12.2026 – eksport uśrednionych odczytów ADC (serial_logger.py)
+
+**Cel:** zapisywanie linii CSV z uśrednionymi danymi odczytów ADC do pliku na komputerze.
+
+**Co zostało zrobione:** program walidujący poprawność dekodowanej linii i zapisujący odczyty w pliku (z opcją ustawienia etykiety, portu i czasu nasłuchiwania przez argparse)
+
+**Wyniki:** (w plikach testowych `2026-12-02_211213_test_IO1_GND.csv`, `2026-12-02_211236_test_IO1_3V3.csv`):
+- IO1 do GND: 10 zapisanych / 0 pominiętych, 0 mV (pojedynczy szum do 0,10 mV),
+- IO1 do 3V3: 10 / 0, 4095 / 3134 mV, std 0.
+
+**Poprawka po przeglądzie kodu:** ESP32 nadaje bez przerwy, więc pierwsza linia po otwarciu portu może być ucięta (dodano `reset_input_buffer()` i odrzucenie pierwszej przeczytanej linii)
+
+**Wnioski:**
+- przed uruchomieniem skryptu zamknąć Serial Monitor,
+- porty sprawdzać przez `python -m serial.tools.list_ports -v`
