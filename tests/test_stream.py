@@ -145,3 +145,36 @@ def test_two_moves_recognized_after_stable_readings():
     assert t.update(after_e5) == (Status.UNRELIABLE_SIGNAL, None)
     assert t.update(after_e5) == (Status.MOVE, chess.Move.from_uci("e7e5"))
     assert board.fen() == start_board.fen()
+
+
+def test_tracker_unknown_after_checkmate():
+    fen = "rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3"
+    board = chess.Board(fen)
+    t = Tracker(board, 3, 1)
+    start_board = chess.Board(fen)
+    start = list(observe(start_board))
+    start[chess.A3] = 1
+    start[chess.H3] = 1
+    start = tuple(start)
+
+    assert t.update(start) == (Status.UNRELIABLE_SIGNAL, None)
+    assert t.update(start) == (Status.UNRELIABLE_SIGNAL, None)
+    assert t.update(start) == (Status.UNKNOWN, None)
+    assert board.fen() == chess.Board(fen).fen()
+
+
+
+def test_tracker_unknown_after_stalemate():
+    fen = "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1"
+    board = chess.Board(fen)
+    t = Tracker(board, 3, 1)
+    start_board = chess.Board(fen)
+    start = list(observe(start_board))
+    start[chess.A3] = 1
+    start[chess.H3] = 1
+    start = tuple(start)
+
+    assert t.update(start) == (Status.UNRELIABLE_SIGNAL, None)
+    assert t.update(start) == (Status.UNRELIABLE_SIGNAL, None)
+    assert t.update(start) == (Status.UNKNOWN, None)
+    assert board.fen() == chess.Board(fen).fen()
